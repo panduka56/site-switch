@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "Site Switch",
+  "description": "Route chosen domains through a Netherlands WireGuard profile on macOS. Click once to save a site and again to forget it.",
+  "version": "1.0.0",
+  "minimum_chrome_version": "114",
+  "permissions": ["storage", "tabs", "proxy", "nativeMessaging", "contextMenus"],
+  "incognito": "not_allowed",
+  "icons": {
+    "16": "icon16.png",
+    "32": "icon32.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "action": {
+    "default_title": "Site Switch · Click to use the Netherlands for this site",
+    "default_icon": {
+      "16": "icon16.png",
+      "32": "icon32.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "commands": {
+    "toggle-site-switch": {
+      "suggested_key": {
+        "default": "Alt+Shift+V",
+        "mac": "Option+Shift+V"
+      },
+      "description": "Toggle the Netherlands VPN for this site"
+    }
+  },
+  "options_ui": {
+    "page": "profiles.html",
+    "open_in_tab": true
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'"
+  }
+}

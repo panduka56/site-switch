@@ -1,0 +1,32 @@
+# Only the distribution sources and tests belong here.
+*
+!/.gitignore
+!/README.md
+!/PRIVACY.md
+!/install.sh
+!/package.json
+!/extension/
+!/extension/*.js
+!/extension/*.css
+!/extension/*.html
+!/extension/manifest.json
+!/extension/icon*.png
+!/native/
+!/native/*.go
+!/native/go.mod
+!/native/go.sum
+!/tests/
+!/tests/*.test.mjs
+
+# Never add local credentials or connection profiles.
+*.conf
+*.conf.*
+*.ovpn
+*.key
+*.pem
+*.p12
+*.pfx
+.env*
+*.mobileconfig
+*.log
+.DS_Store

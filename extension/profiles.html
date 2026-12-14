@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Site Switch · Netherlands VPN</title>
+  </head>
+  <body class="profiles">
+    <article>
+      <header>
+        <img src="icon48.png" width="30" height="30" alt="" />Site Switch<span class="spacer"></span
+        ><span class="tag">WIREGUARD</span>
+      </header>
+      <main>
+        <div id="problem" role="alert" hidden></div>
+        <h1>Netherlands VPN</h1>
+        <p>
+          Click the <b>Site Switch icon</b
+          ><span id="keys"> or press <kbd id="shortcut">⌥ ⇧ V</kbd></span> on a website. The page
+          reloads and <b>NL</b> appears on the icon. Click again to forget the site.
+        </p>
+        <p id="unassigned" class="detail" hidden>
+          To use a keyboard shortcut, open <code>chrome://extensions/shortcuts</code> and assign
+          <kbd>⌥ ⇧ V</kbd> to Site Switch.
+        </p>
+        <section aria-labelledby="sites-heading">
+          <h2 id="sites-heading" class="gap">Saved sites <span id="count"></span></h2>
+          <p id="empty" hidden>
+            No saved sites yet. Pin Site Switch in Chrome’s Extensions menu to keep the switch
+            handy.
+          </p>
+          <ul id="sites"></ul>
+          <p class="detail">
+            Saved domains and their subdomains use the Netherlands in all regular tabs, even after a
+            restart. Other domains keep their normal connection.
+          </p>
+        </section>
+        <h2 class="gap">WireGuard profile</h2>
+        <p id="intro">
+          Import a standard WireGuard <b>.conf</b> for a Netherlands server from your VPN provider.
+          The NL badge labels your rule. The profile determines the actual exit.
+        </p>
+        <div class="row">
+          <i class="flag NL" aria-hidden="true"></i>
+          <div class="info">Netherlands<small id="saved">Checking Keychain…</small></div>
+          <button class="quiet" id="forget" hidden>Remove</button>
+          <button class="small" id="import" disabled>Import .conf</button>
+        </div>
+        <p id="status" role="status"></p>
+      </main>
+      <footer>
+        Chrome saves domains locally in this profile. The imported profile is stored in macOS
+        Keychain. Keep the original file private.
+      </footer>
+    </article>
+    <input type="file" id="file" accept=".conf" hidden />
+    <script src="profiles.js"></script>
+  </body>
+</html>

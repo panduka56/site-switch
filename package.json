@@ -1,0 +1,11 @@
+{
+  "name": "site-switch",
+  "version": "1.0.0",
+  "description": "Per-domain WireGuard routing for Google Chrome on macOS",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "check": "node --check extension/background.js && node --check extension/routes.js && node --check extension/profiles.js"
+  }
+}
